@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 import { createServerClient } from "@supabase/ssr";
 import { createContextClient, verifyCredentials } from "@supabase/server/core";
 import type { SupabaseEnv } from "@supabase/server";
@@ -24,6 +25,8 @@ async function getJwks(): Promise<SupabaseEnv["jwks"]> {
 /** Cookie-backed client from @supabase/ssr. Used for sign-in, sign-up and sign-out (it writes the session cookies). */
 export async function createSessionClient() {
   const jar = await cookies();
+  // auth-js reads the clock (token expiry), so this must run at request time, never during prerendering.
+  await io();
   return createServerClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     cookies: {
       getAll: () => jar.getAll(),

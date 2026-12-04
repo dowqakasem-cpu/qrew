@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signInAction, signUpAction, type FormState } from "@/app/actions";
+import { useKeepValues } from "./use-keep-values";
 import { Icon } from "./icons";
 
 const FIELD = "h-12 w-full rounded-2xl border border-line bg-white px-3.5 text-sm outline-none focus:border-maroon";
 
 export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(mode === "signin" ? signInAction : signUpAction, {});
+  const keepValues = useKeepValues(action);
   const q = next !== "/" ? `&next=${encodeURIComponent(next)}` : "";
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form action={action} onSubmit={keepValues} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
       {mode === "signup" ? (
         <>

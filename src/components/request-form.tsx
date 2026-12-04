@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { createRequestAction, type FormState } from "@/app/actions";
+import { useKeepValues } from "./use-keep-values";
 import { BUDGETS, CATEGORIES, CITIES } from "@/lib/catalog";
 import type { CategorySlug } from "@/lib/types";
 import { Icon } from "./icons";
@@ -11,12 +12,13 @@ const FIELD = "w-full rounded-2xl border border-line bg-white px-3.5 text-sm out
 
 export function RequestForm({ initial }: { initial?: CategorySlug }) {
   const [state, action, pending] = useActionState<FormState, FormData>(createRequestAction, {});
+  const keepValues = useKeepValues(action);
   const [picked, setPicked] = useState<CategorySlug[]>(initial ? [initial] : []);
   const n = picked.length;
   const sections = n === 1 ? "قسم واحد" : n === 2 ? "قسمين" : `${n} أقسام`;
 
   return (
-    <form action={action} className="flex flex-1 flex-col">
+    <form action={action} onSubmit={keepValues} className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col gap-5 px-4 pb-6 pt-4">
         <fieldset className="flex flex-col gap-2.5">
           <legend className="mb-2.5 text-[15px] font-bold">ما الخدمات التي تحتاجها؟</legend>

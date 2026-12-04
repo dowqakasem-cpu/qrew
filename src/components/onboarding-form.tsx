@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { createProviderAction, type FormState } from "@/app/actions";
+import { useKeepValues } from "./use-keep-values";
 import { CATEGORIES, CITIES } from "@/lib/catalog";
 import type { CategorySlug } from "@/lib/types";
 import { Icon } from "./icons";
@@ -12,11 +13,12 @@ const CHIP = "flex h-10 cursor-pointer items-center gap-1.5 rounded-full border 
 
 export function OnboardingForm({ defaultName }: { defaultName: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(createProviderAction, {});
+  const keepValues = useKeepValues(action);
   const [picked, setPicked] = useState<CategorySlug[]>([]);
   const subs = CATEGORIES.filter((c) => picked.includes(c.slug)).flatMap((c) => c.subs);
 
   return (
-    <form action={action} className="flex flex-1 flex-col">
+    <form action={action} onSubmit={keepValues} className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col gap-5 px-4 pb-6 pt-4">
         <label className="flex flex-col gap-2">
           <span className="text-[15px] font-bold">اسم الشركة أو الاستوديو</span>
@@ -63,7 +65,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
           </label>
           <label className="flex flex-col gap-2">
             <span className="text-[15px] font-bold">الأسعار تبدأ من (ر.ق)</span>
-            <input name="priceFrom" type="number" min={1} step={50} required inputMode="numeric" dir="ltr" className={`${FIELD} h-12 text-left`} />
+            <input name="priceFrom" type="number" min={1} required inputMode="numeric" dir="ltr" className={`${FIELD} h-12 text-left`} />
           </label>
         </div>
         <label className="flex flex-col gap-2">

@@ -2,12 +2,14 @@
 
 import { useActionState, useState } from "react";
 import { sendOfferAction, type FormState } from "@/app/actions";
+import { useKeepValues } from "./use-keep-values";
 
 const FIELD = "h-11 w-full rounded-xl border border-line bg-pearl px-3 text-sm outline-none focus:border-maroon";
 
 export function OfferForm({ requestId }: { requestId: string }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState<FormState, FormData>(sendOfferAction, {});
+  const keepValues = useKeepValues(action);
 
   if (!open) {
     return (
@@ -17,7 +19,7 @@ export function OfferForm({ requestId }: { requestId: string }) {
     );
   }
   return (
-    <form action={action} className="flex flex-col gap-2.5 rounded-xl bg-sand-bg p-3">
+    <form action={action} onSubmit={keepValues} className="flex flex-col gap-2.5 rounded-xl bg-sand-bg p-3">
       <input type="hidden" name="requestId" value={requestId} />
       <div className="grid grid-cols-2 gap-2">
         <label className="flex flex-col gap-1 text-xs font-semibold">السعر (ر.ق)
