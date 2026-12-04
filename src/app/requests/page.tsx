@@ -4,12 +4,12 @@ import { Nav } from "@/components/nav";
 import { CategoryTags, Empty } from "@/components/ui";
 import { listCustomerRequests } from "@/lib/data";
 import { ago, num } from "@/lib/format";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "طلباتي" };
 
 export default async function RequestsPage() {
-  const session = await getSession();
+  const session = await requireUser("/requests");
   const requests = await listCustomerRequests(session.customerId);
   return (
     <>

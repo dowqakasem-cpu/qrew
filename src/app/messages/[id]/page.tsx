@@ -4,13 +4,13 @@ import { ChatComposer } from "@/components/chat-composer";
 import { Icon } from "@/components/icons";
 import { ProviderAvatar } from "@/components/ui";
 import { getConversation } from "@/lib/data";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "محادثة" };
 
 export default async function ChatPage(props: PageProps<"/messages/[id]">) {
   const { id } = await props.params;
-  const session = await getSession();
+  const session = await requireUser(`/messages/${id}`);
   const conv = await getConversation(session, id);
   if (!conv) notFound();
   const mine = session.role === "customer" ? "customer" : "provider";

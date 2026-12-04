@@ -4,14 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "./icons";
 
-export function BottomNav({ role }: { role: "customer" | "vendor" }) {
+export function BottomNav({ role, providerId }: { role: "customer" | "vendor"; providerId: string | null }) {
   const pathname = usePathname();
   const items: { href: string; label: string; icon: IconName; match: (p: string) => boolean }[] =
     role === "vendor"
       ? [
           { href: "/dashboard", label: "الطلبات", icon: "list", match: (p) => p.startsWith("/dashboard") },
           { href: "/messages", label: "الرسائل", icon: "chat", match: (p) => p.startsWith("/messages") },
-          { href: "/p/p1", label: "ملفي", icon: "photo", match: (p) => p.startsWith("/p/") },
+          { href: providerId ? `/p/${providerId}` : "/onboarding", label: "ملفي", icon: "photo", match: (p) => p.startsWith("/p/") || p.startsWith("/onboarding") },
           { href: "/account", label: "حسابي", icon: "user", match: (p) => p.startsWith("/account") },
         ]
       : [

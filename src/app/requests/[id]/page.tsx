@@ -7,7 +7,7 @@ import { CategoryTags, Empty, ProviderAvatar, Rating, TopBar } from "@/component
 import { BUDGET_LABEL } from "@/lib/catalog";
 import { getRequest, listOffersForRequest } from "@/lib/data";
 import { num, qar } from "@/lib/format";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/session";
 
 const SORTS = [
   { key: "price", label: "الأقل سعراً" },
@@ -20,7 +20,7 @@ export const metadata = { title: "عروض الأسعار" };
 export default async function RequestPage(props: PageProps<"/requests/[id]">) {
   const { id } = await props.params;
   const sp = await props.searchParams;
-  const session = await getSession();
+  const session = await requireUser(`/requests/${id}`);
   const request = await getRequest(id);
   if (!request || request.customerId !== session.customerId) notFound();
   const sort = SORTS.find((s) => s.key === sp.sort)?.key ?? "price";

@@ -3,12 +3,12 @@ import { Nav } from "@/components/nav";
 import { Empty, ProviderAvatar } from "@/components/ui";
 import { listConversations } from "@/lib/data";
 import { ago } from "@/lib/format";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/session";
 
 export const metadata = { title: "الرسائل" };
 
 export default async function MessagesPage() {
-  const session = await getSession();
+  const session = await requireUser("/messages");
   const convs = await listConversations(session);
   return (
     <>

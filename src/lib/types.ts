@@ -74,7 +74,13 @@ export type Message = {
 export type Role = "customer" | "vendor";
 
 export type Session = {
-  role: Role;
+  /** "demo": in-memory sample data. "live": Supabase. */
+  mode: "demo" | "live";
+  role: Role | "guest";
+  /** The signed-in user's id ("" for guests). Used as the customer id on requests. */
   customerId: string;
-  providerId: string;
+  /** The vendor's provider id, or null if the user has no provider profile. */
+  providerId: string | null;
+  email: string | null;
+  fullName: string;
 };

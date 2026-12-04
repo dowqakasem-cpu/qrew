@@ -1,9 +1,9 @@
 import "server-only";
-import { CATEGORIES, CATEGORY_MAP } from "./catalog";
-import { SEED_CONVERSATIONS, SEED_MESSAGES, SEED_OFFERS, SEED_PROVIDERS, SEED_REQUESTS } from "./demo-seed";
+import { CATEGORIES, CATEGORY_MAP } from "../catalog";
+import { SEED_CONVERSATIONS, SEED_MESSAGES, SEED_OFFERS, SEED_PROVIDERS, SEED_REQUESTS } from "../demo-seed";
 import type {
   Budget, CategorySlug, Conversation, Message, Offer, ProjectRequest, Provider, Session,
-} from "./types";
+} from "../types";
 
 /**
  * Data access for Qrew.
@@ -198,7 +198,7 @@ export async function listConversations(session: Session) {
   return mine
     .map((c) => {
       const msgs = s.messages.filter((m) => m.conversationId === c.id);
-      const last = msgs[msgs.length - 1];
+      const last = msgs.at(-1);
       const provider = s.providers.find((p) => p.id === c.providerId)!;
       return { ...c, provider, last, updatedAt: last?.createdAt ?? 0 };
     })

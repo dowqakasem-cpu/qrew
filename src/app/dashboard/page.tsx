@@ -8,13 +8,12 @@ import { CategoryTags, Empty } from "@/components/ui";
 import { BUDGET_LABEL } from "@/lib/catalog";
 import { getProvider, listOpenRequestsForProvider, listProviderOffers } from "@/lib/data";
 import { ago, num, qar } from "@/lib/format";
-import { getSession } from "@/lib/session";
+import { requireVendor } from "@/lib/session";
 
 export const metadata = { title: "لوحة المزود" };
 
 export default async function Dashboard(props: PageProps<"/dashboard">) {
-  const session = await getSession();
-  if (session.role !== "vendor") redirect("/account");
+  const session = await requireVendor("/dashboard");
   const sp = await props.searchParams;
   const tab = sp.tab === "sent" ? "sent" : "new";
   const [provider, open, sent] = await Promise.all([
@@ -22,7 +21,7 @@ export default async function Dashboard(props: PageProps<"/dashboard">) {
     listOpenRequestsForProvider(session.providerId),
     listProviderOffers(session.providerId),
   ]);
-  if (!provider) redirect("/account");
+  if (!provider) redirect("/onboarding");
   const accepted = sent.filter((o) => o.request.acceptedOfferId === o.id);
 
   return (

@@ -26,8 +26,8 @@ export function Rating({ value, count }: { value: number; count?: number }) {
   return (
     <span className="inline-flex items-center gap-1 text-[13px] font-semibold">
       <Icon name="star" size={14} className="fill-sand text-sand" />
-      {value.toFixed(1)}
-      {count != null ? <span className="font-normal text-stone">({num(count)})</span> : null}
+      {value > 0 ? value.toFixed(1) : "جديد"}
+      {count ? <span className="font-normal text-stone">({num(count)})</span> : null}
     </span>
   );
 }
