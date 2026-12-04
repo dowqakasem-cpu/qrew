@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qrew كرو
 
-## Getting Started
+منصة تجمع شركات التصوير والتصميم والكاستينج والفويس أوفر وتأجير المعدات في قطر.
+A marketplace app connecting clients in Qatar with photography, video, design, casting, voice-over and equipment-rental providers.
 
-First, run the development server:
+## الحالة الحالية (المرحلة ١)
+
+- تطبيق ويب يعمل على الجوال (PWA) بالعربية من اليمين لليسار، بهوية Qrew.
+- **وضع تجريبي:** البيانات محفوظة في ذاكرة الخادم ومعبأة ببيانات تجريبية، وتُمسح عند إعادة التشغيل.
+- لا يوجد تسجيل دخول حقيقي بعد: صفحة «حسابي» تبدّل بين حساب العميل وحساب المزود التجريبي.
+
+### الشاشات
+
+| المسار | الشاشة |
+|---|---|
+| `/` | الرئيسية: بحث، أقسام، الأعلى تقييماً |
+| `/c/[slug]` | قسم مع فلاتر فرعية |
+| `/search?q=` | البحث |
+| `/p/[id]` | ملف المزود: الأعمال، الخدمات والأسعار، التقييمات |
+| `/request/new` | طلب عرض سعر |
+| `/requests` و `/requests/[id]` | طلباتي، ومقارنة العروض وقبولها |
+| `/messages` و `/messages/[id]` | المحادثات |
+| `/dashboard` | لوحة المزود: الطلبات الجديدة، إرسال العروض وسحبها |
+| `/account` | التبديل بين العميل والمزود |
+
+## التشغيل محلياً
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ثم افتح http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## البنية
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/lib/data.ts`: كل الوصول للبيانات. هذا هو الملف الوحيد الذي يتغير عند الربط بـ Supabase.
+- `src/lib/demo-seed.ts`: البيانات التجريبية.
+- `src/lib/session.ts`: الجلسة التجريبية (تُستبدل بتسجيل دخول Supabase).
+- `src/app/actions.ts`: عمليات الخادم (إنشاء طلب، قبول عرض، إرسال رسالة، إرسال عرض).
+- `src/components/`: المكونات المشتركة.
 
-## Learn More
+التقنيات: Next.js 16 (App Router)، React 19، Tailwind CSS 4، خط Cairo للعربية و Google Sans Flex للإنجليزية.
 
-To learn more about Next.js, take a look at the following resources:
+## الخطوات القادمة
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Supabase:** قاعدة بيانات حقيقية، تسجيل الدخول (جوال أو بريد)، رفع صور الأعمال، صلاحيات الوصول (RLS).
+2. **تسجيل المزودين:** نموذج انضمام ولوحة لتعديل الملف والخدمات والأعمال.
+3. **الإشعارات:** بريد أو واتساب عند وصول طلب أو عرض جديد.
+4. **الدفع:** ربط بوابة دفع قطرية.
+5. **النشر:** Vercel، ثم تطبيقات المتاجر.
