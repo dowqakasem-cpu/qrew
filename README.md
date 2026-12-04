@@ -46,6 +46,14 @@ npm run dev
 
 القيمتان `NEXT_PUBLIC_*` عامتان ويراهما المتصفح، والحماية تأتي من سياسات RLS في قاعدة البيانات. أما `SUPABASE_SECRET_KEY` فسري ولا يحتاجه التطبيق حالياً.
 
+## النشر على Vercel
+
+1. من [vercel.com](https://vercel.com) سجّل بحساب GitHub، ثم **Add New → Project** واختر المستودع `qrew` (امنح Vercel صلاحية الوصول إليه إن طُلب).
+2. قبل الضغط على **Deploy** افتح **Environment Variables** وأضف `NEXT_PUBLIC_SUPABASE_URL` و `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+3. اضغط **Deploy**. بعدها كل دفع إلى `main` يُنشر تلقائياً.
+4. **المنطقة:** اعرف منطقة قاعدة البيانات من Supabase (**Project Settings → General → Region**)، واختر الأقرب لها في Vercel (**Settings → Functions → Function Region**)، ثم أعد النشر. كل صفحة تستعلم من القاعدة عدة مرات، فتباعد المنطقتين يبطئ التطبيق.
+5. **روابط البريد:** في Supabase افتح **Authentication → URL Configuration** وضع رابط الموقع في **Site URL**، وأضفه في **Redirect URLs**.
+
 ## البنية
 
 - `src/lib/data/`: الوصول للبيانات. `index.ts` يختار `supabase.ts` عند ضبط المتغيرات وإلا `demo.ts`؛ للملفين الدوال نفسها.
