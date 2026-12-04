@@ -36,6 +36,9 @@ const AUTH_ERRORS: Record<string, string> = {
   user_already_exists: "هذا البريد مسجّل مسبقاً. سجّل الدخول بدلاً من ذلك.",
   email_exists: "هذا البريد مسجّل مسبقاً. سجّل الدخول بدلاً من ذلك.",
   weak_password: "كلمة المرور ضعيفة. استخدم 8 أحرف على الأقل.",
+  email_address_invalid: "هذا البريد غير مقبول. استخدم بريداً حقيقياً.",
+  email_address_not_authorized: "تعذّر إرسال رسالة التأكيد لهذا البريد. تواصل معنا.",
+  signup_disabled: "التسجيل متوقف حالياً.",
   over_email_send_rate_limit: "محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.",
   over_request_rate_limit: "محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.",
 };
