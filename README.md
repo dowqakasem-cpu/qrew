@@ -37,7 +37,7 @@ npm run dev
 
 ## ربط Supabase
 
-1. **قاعدة البيانات:** في لوحة Supabase افتح **SQL Editor** وشغّل محتوى `supabase/migrations/0001_init.sql` كاملاً.
+1. **قاعدة البيانات:** في لوحة Supabase افتح **SQL Editor** وشغّل محتوى `supabase/migrations/0001_init.sql` كاملاً مرة واحدة، ثم `supabase/migrations/0002_grants.sql` (صلاحيات الجداول؛ يمكن تشغيله أكثر من مرة).
 2. **بيانات تجريبية (اختياري):** شغّل `supabase/seed.sql` لإضافة ٨ مزودين تجريبيين. احذفهم قبل الإطلاق بـ `delete from public.providers where owner_id is null;`
 3. **المفاتيح:** من **Project Settings → API Keys** انسخ **Project URL** و **Publishable key** (يبدأ بـ `sb_publishable_`). لا تستخدم مفاتيح anon/service_role القديمة.
 4. **مفاتيح توقيع JWT:** من **Project Settings → JWT Keys** تأكد أن المفتاح الحالي غير متماثل (ECC أو RSA). المشاريع الجديدة كذلك افتراضياً؛ المشاريع القديمة تحتاج «Migrate» ثم «Rotate».
@@ -54,6 +54,7 @@ npm run dev
 - `src/lib/session.ts`: الجلسة (تجريبية أو حقيقية) و `requireUser` / `requireVendor` لحماية الصفحات.
 - `src/app/actions.ts`: عمليات الخادم (الدخول، إنشاء طلب، قبول عرض، الرسائل، العروض، ملف المزود).
 - `supabase/migrations/0001_init.sql`: الجداول وسياسات RLS ودالة قبول العرض.
+- `supabase/migrations/0002_grants.sql`: صلاحيات الجداول لكل دور (زائر، مستخدم مسجل).
 - `supabase/seed.sql`: مزودون تجريبيون.
 - `src/lib/demo-seed.ts`: بيانات الوضع التجريبي.
 
